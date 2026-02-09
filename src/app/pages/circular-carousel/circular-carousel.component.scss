@@ -8,6 +8,7 @@
   overflow: hidden;
   background: #111;
   touch-action: pan-y;
+
 }
 
 .containers {
@@ -39,7 +40,7 @@
 }
 
 .image-card:not(.active) {
-  filter: brightness(0.2) grayscale(0.3);
+  filter: brightness(0.6) grayscale(0.3);
 }
 
 .more-events {
