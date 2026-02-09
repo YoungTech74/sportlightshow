@@ -1,0 +1,209 @@
+<!-- HERO -->
+<section class="hero bg-dark text-light text-center d-flex align-items-center py-5">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold text-warning title">Spotlight Comedy</h1>
+    <p class="lead mb-4">
+      Comedy isn’t just about jokes — it’s about connection. Spotlight Comedy brings authentic humor, audience engagement, and professional delivery to every performance, making your event truly unforgettable.
+    </p>
+    <p class="lead mb-4">Bringing laughter to every stage — corporate events, weddings, festivals &amp; live shows.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a routerLink="/booking" class="btn btn-warning btn-sm px-4">Book Me</a>
+      <a routerLink="/videos" class="btn btn-outline-light btn-sm px-4">Watch Videos</a>
+      <a routerLink="/contact" class="btn btn-outline-secondary btn-sm px-4">Contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCULAR CAROUSEL -->
+ <app-circular-carousel></app-circular-carousel>
+
+
+
+<!-- FEATURED VIDEO -->
+@if (featuredVideo) {
+  <section class="py-5 bg-black text-light">
+    <div class="container">
+      <h2 class="text-warning mb-4">Featured Video</h2>
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="ratio ratio-16x9 rounded overflow-hidden shadow">
+            <iframe
+              [src]="safeEmbedUrl(featuredVideo.embedUrl)"
+              title="{{ featuredVideo.title }}"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <div class="col-lg-4 mt-4 mt-lg-0">
+          <h3 class="h4">{{ featuredVideo.title }}</h3>
+          @if (featuredVideo.description) {
+            <p class="text-secondary">{{ featuredVideo.description }}</p>
+          }
+          @if (featuredVideo.views) {
+            <p class="small text-secondary mb-0">{{ featuredVideo.views }} views</p>
+          }
+          <a routerLink="/videos" class="btn btn-warning btn-sm mt-3">More Videos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- UPCOMING SHOWS -->
+<section class="shows-section py-5 text-light">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="text-warning fw-bold">Upcoming Shows</h2>
+      <p class="shows-subtitle">Catch SportLight Comedian live on stage</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4" *ngFor="let show of upcomingShows">
+        <div class="show-card h-100">
+
+          <img
+            [src]="show.imgUrl"
+            [alt]="show.title"
+            class="img-fluid show-image"
+          />
+
+          <div class="p-3">
+            <h5 class="fw-bold">{{ show.title }}</h5>
+            <p class="mb-1">
+              <i class="bi bi-calendar-event"></i> {{ show.date }}
+            </p>
+            <p class="mb-3">
+              <i class="bi bi-geo-alt"></i> {{ show.venue }}
+            </p>
+
+            <div class="d-flex gap-2 justify-content-center">
+              <button
+                class="btn btn-warning btn-sm view-details-btn"
+                (click)="viewDetails(show)"
+              >
+                View Details
+              </button>
+              <a
+                class="btn btn-outline-warning btn-sm"
+                (click)="getTicket(show)"
+                href="javascript:void(0)"
+                role="button"
+              >
+                Get Ticket
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= PAST SHOWS ================= -->
+<section class="past-shows-section py-5 text-light">
+  <div class="container">
+
+    <div class="text-center mb-4">
+      <h3 class="text-warning fw-bold">Past Shows</h3>
+      <p class="shows-subtitle">Moments from previous events</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4" *ngFor="let show of pastShows">
+        <div class="past-show-card">
+
+          <img
+            [src]="show.imgUrl"
+            [alt]="show.title"
+            class="img-fluid past-show-image"
+          />
+
+          <div class="p-3">
+            <h6 class="fw-bold mb-1">{{ show.title }}</h6>
+            <small class="d-block past-show-meta mb-3">
+              {{ show.date }} · {{ show.venue }}
+            </small>
+            <div class="d-flex gap-2 justify-content-center">
+              <button
+                class="btn btn-warning btn-sm view-details-btn"
+                (click)="viewDetails(show)"
+              >
+                View Details
+              </button>
+              <a
+                class="btn btn-outline-warning btn-sm"
+                (click)="getTicket(show)"
+                href="javascript:void(0)"
+                role="button"
+              >
+                Get Ticket
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <a routerLink="/shows" class="btn btn-outline-light btn-sm">View All Shows</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="py-5 bg-black text-light">
+  <div class="container">
+    <h2 class="text-warning mb-4">What People Say</h2>
+    <div class="row g-4">
+      @for (t of testimonials; track t.id) {
+        <div class="col-md-4">
+          <div class="card bg-dark border-secondary h-100">
+            <div class="card-body">
+              @if (t.rating) {
+                <div class="text-warning small mb-2">★ {{ t.rating }}/5</div>
+              }
+              @if (t.imageUrl){
+                <div class="text-center">
+                  <img [src]="t.imageUrl" alt=""
+                  style="width: 100px; border-radius: 50%; margin-top: -30px;"
+                  >
+                  <p class="card-text small text-white mt-2"><strong>{{ t.author }}</strong></p>
+                </div>
+              }
+              <p class="card-text fst-italic testimonials-desc">{{ t.quote }}</p>
+              @if (t.company) {
+                <p class="card-text small text-secondary"> <span class="text-warning">Company: </span>{{ t.company }}</p>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="text-center mt-4">
+      <a routerLink="/testimonials" class="btn btn-outline-warning btn-sm">More Testimonials</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-dark text-light text-center">
+  <div class="container">
+    <h2 class="text-warning mb-3">Ready to Book?</h2>
+    <p class="lead mb-4">Corporate events, weddings, birthdays — let's make your event unforgettable.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <button class="btn btn-warning btn-sm" (click)="bookNow()">Contact via WhatsApp</button>
+      <a routerLink="/booking" class="btn btn-outline-light btn-sm">Send Booking Request</a>
+    </div>
+  </div>
+</section>

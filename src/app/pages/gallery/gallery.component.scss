@@ -1,0 +1,41 @@
+@use 'sass:color';
+$gallery-orange: #fd7e14;
+$gallery-btn-color: #ffc107;
+
+.gallery-filter-btn {
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &.gallery-filter-btn-outline {
+    border: 1px solid $gallery-btn-color;
+    color: $gallery-btn-color;
+    background: transparent;
+
+    &:hover {
+      border-color: $gallery-btn-color;
+      background-color: $gallery-btn-color;
+      color: #000;
+    }
+  }
+
+  &.gallery-filter-btn-active {
+    border: 1px solid $gallery-btn-color;
+    background-color: $gallery-btn-color;
+    color: #000;
+
+    &:hover {
+      border-color: color.adjust($gallery-btn-color, $lightness: -8%);
+      background-color: color.adjust($gallery-btn-color, $lightness: -8%);
+      color: #000;
+    }
+  }
+}
+
+.gallery-card {
+  border: 1px solid $gallery-orange;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    border-color: color.adjust($gallery-orange, $lightness: -5%);
+    box-shadow: 0 6px 20px rgba(253, 126, 20, 0.35);
+  }
+}

@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/" style="color: #ffc107;">
+      🎭 SportLight
+    </a>
+
+    <button
+      #navbarToggler
+      class="navbar-toggler collapsed"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div #navbarCollapse class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-2 gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeNav()">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeNav()">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/shows" routerLinkActive="active" (click)="closeNav()">Shows</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/videos" routerLinkActive="active" (click)="closeNav()">Videos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/gallery" routerLinkActive="active" (click)="closeNav()">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/testimonials" routerLinkActive="active" (click)="closeNav()">Testimonials</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="closeNav()">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-warning btn-sm text-dark fw-semibold" routerLink="/booking" (click)="closeNav()">
+            Book Me
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

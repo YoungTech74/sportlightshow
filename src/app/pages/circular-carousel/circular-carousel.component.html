@@ -1,0 +1,31 @@
+<div class="viewports">
+  <div class="containers" [style.transform]="rotation">
+    <div 
+      *ngFor="let img of items; let i = index" 
+      class="image-card"
+      [class.active]="i === currentIndex"
+      (click)="setIndex(i)"
+      [style.transform]="'rotateY(' + (i * gapAngle) + 'deg) translateZ(' + translateZ + 'px)'">
+      <img [src]="img.src" alt="{{img.alt}}">
+
+    </div>
+  </div>
+</div>
+  <div class="text-center more-events">
+      <a routerLink="/gallery" class="btn btn-outline-warning btn-sm mb-2">View More Events</a>
+  </div>
+
+
+<!-- <div class="viewports">
+  <div class="containers" [style.transform]="rotation">
+    <div
+      *ngFor="let img of items; let i = index"
+      class="image-card"
+      [class.active]="i === currentIndex"
+      (click)="setIndex(i)"
+      [ngStyle]="getCardStyle(i)"
+    >
+      <img [src]="img.src" [alt]="img.alt">
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,84 @@
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h1 class="display-6 fw-bold text-warning mb-2">Contact</h1>
+    <p class="lead text-secondary mb-5">Send a message or reach out on WhatsApp for quick replies.</p>
+
+    <div class="row">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="bg-black rounded p-4 border border-secondary">
+          <div class="mb-3">
+            <label for="contactName" class="form-label">Name <span class="text-warning">*</span></label>
+            <input
+              id="contactName"
+              type="text"
+              class="form-control bg-dark text-light border-secondary"
+              formControlName="name"
+              placeholder="Your name"
+            />
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <div class="form-text text-danger small">Please enter your name (at least 2 characters).</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label for="contactEmail" class="form-label">Email <span class="text-warning">*</span></label>
+            <input
+              id="contactEmail"
+              type="email"
+              class="form-control bg-dark text-light border-secondary"
+              formControlName="email"
+              placeholder="you@example.com"
+            />
+            @if (form.get('email')?.invalid && form.get('email')?.touched) {
+              <div class="form-text text-danger small">Please enter a valid email.</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label for="contactSubject" class="form-label">Subject (optional)</label>
+            <input
+              id="contactSubject"
+              type="text"
+              class="form-control bg-dark text-light border-secondary"
+              formControlName="subject"
+              placeholder="e.g. Booking inquiry"
+            />
+          </div>
+          <div class="mb-4">
+            <label for="contactMessage" class="form-label">Message <span class="text-warning">*</span></label>
+            <textarea
+              id="contactMessage"
+              class="form-control bg-dark text-light border-secondary"
+              formControlName="message"
+              rows="4"
+              placeholder="Your message..."
+            ></textarea>
+            @if (form.get('message')?.invalid && form.get('message')?.touched) {
+              <div class="form-text text-danger small">Please enter at least 10 characters.</div>
+            }
+          </div>
+          <button type="submit" class="btn btn-warning btn-sm" [disabled]="form.invalid">
+            Send Message Via WhatsApp
+          </button>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <div class="bg-black rounded p-4 border border-secondary h-100">
+          <h3 class="text-warning h5 mb-3">Other Ways to Reach Me</h3>
+          <p class="text-secondary small mb-3">Prefer a quick chat? Use WhatsApp for the fastest response.</p>
+          <button type="button" class="btn btn-success whatsapp btn-sm mb-3 w-100" (click)="openWhatsApp()">
+            Contact via WhatsApp
+          </button>
+          <ul class="list-unstyled text-secondary small mb-0">
+            <li>📧 hello&#64;democomedian.com</li>
+            <li>📱 +234 813 587 1874</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4 bg-black text-light text-center">
+  <div class="container">
+    <a routerLink="/booking" class="btn btn-warning btn-sm">Book Me for an Event</a>
+  </div>
+</section>

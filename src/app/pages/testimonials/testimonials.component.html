@@ -1,0 +1,32 @@
+
+
+<section class="py-5 bg-black text-light">
+  <div class="container">
+    <h2 class="text-warning mb-4">What People Say</h2>
+    <div class="row g-4">
+      @for (t of testimonials; track t.id) {
+        <div class="col-md-4">
+          <div class="card bg-dark border-secondary h-100">
+            <div class="card-body">
+              @if (t.rating) {
+                <div class="text-warning small mb-2">★ {{ t.rating }}/5</div>
+              }
+              @if (t.imageUrl){
+                <div class="text-center">
+                  <img [src]="t.imageUrl" alt=""
+                  style="width: 100px; border-radius: 50%; margin-top: -30px;"
+                  >
+                  <p class="card-text small text-white mt-2"><strong>{{ t.author }}</strong></p>
+                </div>
+              }
+              <p class="card-text fst-italic testimonials-desc">{{ t.quote }}</p>
+              @if (t.company) {
+                <p class="card-text small text-secondary"> <span class="text-warning">Company: </span>{{ t.company }}</p>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

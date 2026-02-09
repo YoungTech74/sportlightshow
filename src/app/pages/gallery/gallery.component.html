@@ -1,0 +1,62 @@
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h1 class="display-6 fw-bold text-warning mb-2">Gallery</h1>
+    <p class="lead text-secondary mb-4">Moments from live shows, corporate events, and behind the scenes.</p>
+
+    @if (categories.length) {
+      <div class="gallery-filter d-flex flex-wrap gap-2 mb-4 justify-content-center">
+        <button
+          type="button"
+          class="btn btn-sm gallery-filter-btn"
+          [class.gallery-filter-btn-active]="!selectedCategory"
+          [class.gallery-filter-btn-outline]="selectedCategory"
+          (click)="setCategory(null)"
+        >
+          All
+        </button>
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="btn btn-sm gallery-filter-btn"
+            [class.gallery-filter-btn-active]="selectedCategory === cat"
+            [class.gallery-filter-btn-outline]="selectedCategory !== cat"
+            (click)="setCategory(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+    }
+
+    <div class="row g-4">
+      @for (item of filteredGallery; track item.id) {
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="card gallery-card bg-black h-100 overflow-hidden">
+            <img
+              [src]="item.imageUrl"
+              [alt]="item.title"
+              class="card-img-top"
+              style="height: 200px; object-fit: cover;"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h6 class="card-title text-warning small">{{ item.title }}</h6>
+              @if (item.category) {
+                <span class="badge bg-secondary small">{{ item.category }}</span>
+              }
+              @if (item.caption) {
+                <p class="card-text small text-secondary mt-1 mb-0">{{ item.caption }}</p>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="py-4 bg-black text-light text-center">
+  <div class="container">
+    <a routerLink="/booking" class="btn btn-warning btn-sm">Book Me</a>
+  </div>
+</section>

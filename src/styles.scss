@@ -1,1 +1,90 @@
 /* You can add global styles to this file, and also import other style files */
+@use 'sass:color';
+$btn-accent: #ffc107;
+
+body {
+  padding-top: 56px;
+}
+.navbar .nav-link.active {
+  color: $btn-accent !important;
+  font-weight: 600;
+}
+
+/* All buttons: small size, #ffc107 border and hover */
+.btn {
+  border-color: $btn-accent !important;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+
+  &:hover,
+  &:focus {
+    border-color: $btn-accent !important;
+    background-color: $btn-accent !important;
+    color: #000 !important;
+  }
+}
+
+.btn-primary {
+  background-color: $btn-accent;
+  border-color: $btn-accent;
+  color: #000;
+
+  &:hover,
+  &:focus {
+    background-color: color.adjust($btn-accent, $lightness: -8%);
+    border-color: color.adjust($btn-accent, $lightness: -8%);
+    color: #000;
+  }
+}
+
+.btn-outline-primary {
+  color: $btn-accent;
+  border-color: $btn-accent;
+
+  &:hover,
+  &:focus {
+    background-color: $btn-accent;
+    border-color: $btn-accent;
+    color: #000;
+  }
+}
+
+.btn-warning {
+  border-color: $btn-accent !important;
+
+  &:hover,
+  &:focus {
+    border-color: $btn-accent !important;
+    background-color: $btn-accent !important;
+    color: #000 !important;
+  }
+}
+
+.btn-outline-warning,
+.btn-outline-light,
+.btn-outline-secondary {
+  border-color: $btn-accent !important;
+  color: $btn-accent;
+
+  &:hover,
+  &:focus {
+    border-color: $btn-accent !important;
+    background-color: $btn-accent !important;
+    color: #000 !important;
+  }
+}
+
+.btn-success {
+  border-color: $btn-accent !important;
+
+  &:hover,
+  &:focus {
+    border-color: $btn-accent !important;
+    background-color: $btn-accent !important;
+    color: #000 !important;
+  }
+}
+
+.whatsapp {
+    border: none !important;
+}

@@ -1,0 +1,42 @@
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h1 class="display-6 fw-bold text-warning mb-2">Comedy Videos</h1>
+    <p class="lead text-secondary mb-5">Watch clips from live shows, TV appearances, and more.</p>
+
+    <div class="row g-4">
+      @for (video of videos; track video.id) {
+        <div class="col-md-6 col-lg-3">
+          <div class="card bg-black border-secondary overflow-hidden h-100 d-flex flex-column">
+            <div class="ratio ratio-16x9 flex-shrink-0">
+              <iframe
+                [src]="safeEmbedUrl(video.embedUrl)"
+                [title]="video.title"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="card-body d-flex flex-column flex-grow-1">
+              <h5 class="card-title text-warning">{{ video.title }}</h5>
+              @if (video.description) {
+                <p class="card-text text-secondary small">{{ video.description }}</p>
+              }
+              @if (video.views || video.duration) {
+                <p class="card-text small text-secondary mb-0">
+                  @if (video.views) { {{ video.views }} views }
+                  @if (video.views && video.duration) { · }
+                  @if (video.duration) { {{ video.duration }} }
+                </p>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="py-4 bg-black text-light text-center">
+  <div class="container">
+    <a routerLink="/booking" class="btn btn-warning btn-sm">Book Me for Your Event</a>
+  </div>
+</section>
+ 

@@ -1,0 +1,105 @@
+<section class="shows-section py-5 text-light">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Upcoming Shows</h2>
+      <p class="shows-subtitle">Catch Demo Comedian live on stage</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4" *ngFor="let show of shows">
+        <div class="show-card h-100">
+
+          <img
+            [src]="show.imgUrl"
+            [alt]="show.title"
+            class="img-fluid show-image"
+          />
+
+          <div class="p-3">
+            <h5 class="fw-bold">{{ show.title }}</h5>
+            <p class="mb-1">
+              <i class="bi bi-calendar-event"></i> {{ show.date }}
+            </p>
+            <p class="mb-3">
+              <i class="bi bi-geo-alt"></i> {{ show.venue }}
+            </p>
+
+            <div class="d-flex gap-2 justify-content-center">
+              <button
+                class="btn btn-warning btn-sm view-details-btn"
+                (click)="viewDetails(show)"
+              >
+                View Details
+              </button>
+              <a
+                class="btn btn-outline-warning btn-sm"
+                (click)="getTicket(show)"
+                href="javascript:void(0)"
+                role="button"
+              >
+                Get Ticket
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PAST SHOWS ================= -->
+<section class="past-shows-section py-5 text-light">
+  <div class="container">
+
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">Past Shows</h3>
+      <p class="shows-subtitle">Moments from previous events</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4" *ngFor="let show of pastShows">
+        <div class="past-show-card">
+
+          <img
+            [src]="show.imgUrl"
+            [alt]="show.title"
+            class="img-fluid past-show-image"
+          />
+
+          <div class="p-3">
+            <h6 class="fw-bold mb-1">{{ show.title }}</h6>
+            <small class="d-block past-show-meta mb-3">
+              {{ show.date }} · {{ show.venue }}
+            </small>
+            <div class="d-flex gap-2 justify-content-center">
+              <button
+                class="btn btn-warning btn-sm view-details-btn"
+                (click)="viewDetails(show)"
+              >
+                View Details
+              </button>
+              <a
+                class="btn btn-outline-warning btn-sm"
+                (click)="getTicket(show)"
+                href="javascript:void(0)"
+                role="button"
+              >
+                Get Ticket
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+

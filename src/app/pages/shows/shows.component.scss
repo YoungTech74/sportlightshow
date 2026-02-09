@@ -1,0 +1,77 @@
+.shows-section {
+  background-color: #0d0d0d;
+}
+
+.shows-subtitle {
+  color: #bbb;
+}
+
+.show-card {
+  background: #151515;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.show-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(255, 193, 7, 0.15);
+}
+
+.show-image {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.show-card h5 {
+  color: #ffc107;
+}
+
+.show-card p {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+button.btn-warning {
+  font-weight: 600;
+}
+
+.view-details-btn {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+// past show/event =======================================
+.past-shows-section {
+  background: #0b0b0b;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.past-show-card {
+  background: #121212;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.past-show-card:hover {
+  transform: translateY(-4px);
+  opacity: 1;
+}
+
+.past-show-image {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+  filter: grayscale(30%);
+}
+
+.past-show-card h6 {
+  color: #ffc107;
+}
+
+.past-show-meta {
+  color: #ccc;
+}

@@ -1,0 +1,120 @@
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h1 class="display-6 fw-bold text-warning mb-2">Book Me</h1>
+    <p class="lead text-white mb-5">Tell me about your event. I'll get back to you with availability and rates.</p>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="bg-black rounded p-4 border border-secondary">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="bookingName" class="form-label">Your Name <span class="text-warning">*</span></label>
+              <input
+                id="bookingName"
+                type="text"
+                class="form-control bg-dark text-light border-secondary"
+                formControlName="name"
+                placeholder="Full name"
+              />
+              @if (form.get('name')?.invalid && form.get('name')?.touched) {
+                <div class="form-text text-danger small">Required (at least 2 characters).</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label for="bookingEmail" class="form-label">Email <span class="text-warning">*</span></label>
+              <input
+                id="bookingEmail"
+                type="email"
+                class="form-control bg-dark text-light border-secondary"
+                formControlName="email"
+                placeholder="you@example.com"
+              />
+              @if (form.get('email')?.invalid && form.get('email')?.touched) {
+                <div class="form-text text-danger small">Please enter a valid email.</div>
+              }
+            </div>
+            <div class="col-12">
+              <label for="bookingPhone" class="form-label">Phone <span class="text-warning">*</span></label>
+              <input
+                id="bookingPhone"
+                type="tel"
+                class="form-control bg-dark text-light border-secondary"
+                formControlName="phone"
+                placeholder="+234 ..."
+              />
+              @if (form.get('phone')?.invalid && form.get('phone')?.touched) {
+                <div class="form-text text-danger small">Required (at least 10 digits).</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label for="bookingEventType" class="form-label">Event Type <span class="text-warning">*</span></label>
+              <select
+                id="bookingEventType"
+                class="form-select bg-dark text-light border-secondary"
+                formControlName="eventType"
+              >
+                <option value="">Select type</option>
+                @for (type of eventTypes; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+              @if (form.get('eventType')?.invalid && form.get('eventType')?.touched) {
+                <div class="form-text text-danger small">Please select an event type.</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label for="bookingDate" class="form-label">Event Date <span class="text-warning">*</span></label>
+              <input
+                id="bookingDate"
+                type="date"
+                class="form-control bg-dark text-light border-secondary"
+                formControlName="eventDate"
+              />
+              @if (form.get('eventDate')?.invalid && form.get('eventDate')?.touched) {
+                <div class="form-text text-danger small">Please pick a date.</div>
+              }
+            </div>
+            <div class="col-12">
+              <label for="bookingVenue" class="form-label">Venue / Location (optional)</label>
+              <input
+                id="bookingVenue"
+                type="text"
+                class="form-control bg-dark text-light border-secondary"
+                formControlName="venue"
+                placeholder="Venue name or city"
+              />
+            </div>
+            <div class="col-12">
+              <label for="bookingMessage" class="form-label">Additional Details (optional)</label>
+              <textarea
+                id="bookingMessage"
+                class="form-control bg-dark text-light border-secondary"
+                formControlName="message"
+                rows="3"
+                placeholder="Audience size, special requests, etc."
+              ></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-warning request-btn btn-sm px-4" [disabled]="form.invalid">
+                Send a Request
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-4">
+        <div class="bg-black rounded p-4 border border-secondary h-100">
+          <h3 class="text-warning h5 mb-3">Quick Book via WhatsApp</h3>
+          <p class="text-secondary small mb-3">Prefer to chat? Send a quick message on WhatsApp and I'll respond as soon as I can.</p>
+          <button type="button" class="btn btn-success whatsapp btn-sm w-100" (click)="openWhatsApp()">
+            Open WhatsApp
+          </button>
+          <hr class="border-secondary my-4" />
+          <p class="small text-secondary mb-0">
+            I typically respond within 24 hours. For urgent requests, WhatsApp is fastest.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

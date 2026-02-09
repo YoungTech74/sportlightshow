@@ -1,0 +1,80 @@
+<section class="py-5 bg-dark text-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="display-5 fw-bold text-warning mb-4">About Me</h1>
+        <p class="lead">
+          I'm a comedian who believes laughter is the best way to bring people together.
+        </p>
+        <p>
+          From corporate galas to weddings and festivals, I've spent years honing a style that's
+          clean, relatable, and sharp — so every audience feels included and every event gets
+          the right tone.
+        </p>
+        <p>
+          Based in Lagos but performing across Nigeria and beyond, I specialize in stand-up that
+          touches on everyday life, family, work, and the small absurdities we all recognize.
+        </p>
+        <div class="text-center mt-3">
+          <a routerLink="/booking" class="btn btn-warning btn-sm">Book Me for Your Event</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="bg-black rounded p-4 border border-secondary">
+          <h3 class="text-warning h5 mb-3">What I Offer</h3>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2">✓ Corporate events &amp; retreats</li>
+            <li class="mb-2">✓ Weddings &amp; receptions</li>
+            <li class="mb-2">✓ Festivals &amp; live shows</li>
+            <li class="mb-2">✓ Private parties &amp; birthdays</li>
+            <li class="mb-2">✓ Custom sets tailored to your audience</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-black text-light">
+  <div class="container">
+    <h2 class="text-warning mb-4">Milestones</h2>
+    <div class="row g-4">
+      @for (m of milestones; track m.year) {
+        <div class="col-md-6 col-lg-3">
+          <div class="card milestone-card bg-dark border-secondary h-100">
+            <div class="card-body">
+              <span class="text-warning fw-bold">{{ m.year }}</span>
+              <h5 class="card-title mt-2">{{ m.title }}</h5>
+              <p class="card-text small text-secondary mb-0">{{ m.desc }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- <section class="py-5 bg-dark text-light">
+  <div class="container">
+    <h2 class="text-warning mb-4">Press</h2>
+    <div class="row g-4">
+      @for (q of pressQuotes; track q.source) {
+        <div class="col-md-6">
+          <blockquote class="border-start border-warning border-4 ps-3 py-2">
+            <p class="fst-italic mb-1">"{{ q.quote }}"</p>
+            <footer class="small text-secondary">— {{ q.source }}</footer>
+          </blockquote>
+        </div>
+      }
+    </div>
+  </div>
+</section> -->
+
+<section class="py-5 bg-black text-light text-center">
+  <div class="container">
+    <h2 class="text-warning mb-3">Let's Work Together</h2>
+    <p class="mb-4">Whether it's a big stage or an intimate event, I'd love to be part of it.</p>
+    <a routerLink="/contact" class="btn btn-warning btn-sm me-2">Contact</a>
+    <a routerLink="/testimonials" class="btn btn-outline-warning btn-sm">See Testimonials</a>
+  </div>
+</section>

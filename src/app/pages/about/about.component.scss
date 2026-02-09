@@ -1,0 +1,10 @@
+.milestone-card {
+  border-color: #fd7e14 !important; // orange
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(253, 126, 20, 0.3);
+    border-color: #fd7e14 !important;
+  }
+}
